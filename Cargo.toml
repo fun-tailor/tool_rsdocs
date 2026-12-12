@@ -1,0 +1,34 @@
+[package]
+name = "rsdocs"
+version = "0.1.0"
+edition = "2021"
+description = "Package Rust std and single-crate rustdoc output into self-contained documentation libraries"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "rsdocs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rsdocs"
+path = "src/bin/rsdocs.rs"
+
+[[bin]]
+name = "shell_index"
+path = "src/bin/shell_index.rs"
+
+[dependencies]
+anyhow = "1"
+cargo_metadata = "0.18"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+flate2 = { version = "1", features = ["zlib-rs"] }
+tempfile = "3"
+walkdir = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
